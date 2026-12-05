@@ -1,4 +1,4 @@
-﻿<Window x:Class="JHTStay.BackOffice.MainWindow"
+<Window x:Class="JHTStay.BackOffice.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="JHT Stay - Types de chambres" Height="550" Width="900"
@@ -39,6 +39,9 @@
                     Click="Delete_Click"/>
                     <Button Content="Gérer les chambres" Padding="12,4" Margin="30,0,0,0"
                      Click="Rooms_Click"/>
+            <Button Content="Gérer les clients" Padding="12,4" Margin="8,0,0,0" Click="Customers_Click"/>
+                     
+
         </StackPanel>
 
         <!-- Liste -->

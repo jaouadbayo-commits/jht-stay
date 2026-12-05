@@ -35,7 +35,7 @@ public partial class MainWindow : Window
             }
 
             RoomTypesGrid.ItemsSource = items;
-            PageText.Text = $"Page {_page} / {_totalPages} ({total} résultat(s))";
+            PageText.Text = $"Page {_page} / {_totalPages} ({total} rÃ©sultat(s))";
             PrevButton.IsEnabled = _page > 1;
             NextButton.IsEnabled = _page < _totalPages;
         }
@@ -99,7 +99,7 @@ public partial class MainWindow : Window
     {
         if (RoomTypesGrid.SelectedItem is not RoomType selected)
         {
-            MessageBox.Show("Sélectionnez un type de chambre.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("SÃ©lectionnez un type de chambre.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -119,12 +119,12 @@ public partial class MainWindow : Window
     {
         if (RoomTypesGrid.SelectedItem is not RoomType selected)
         {
-            MessageBox.Show("Sélectionnez un type de chambre.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("SÃ©lectionnez un type de chambre.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
         var confirm = MessageBox.Show(
-            $"Supprimer le type « {selected.Name} » ?",
+            $"Supprimer le type Â« {selected.Name} Â» ?",
             "Confirmation",
             MessageBoxButton.YesNo,
             MessageBoxImage.Question);
@@ -155,5 +155,10 @@ public partial class MainWindow : Window
     private void Rooms_Click(object sender, RoutedEventArgs e)
     {
         new RoomsWindow { Owner = this }.Show();
+    }
+
+    private void Customers_Click(object sender, RoutedEventArgs e)
+    {
+        new CustomersWindow { Owner = this }.Show();
     }
 }
