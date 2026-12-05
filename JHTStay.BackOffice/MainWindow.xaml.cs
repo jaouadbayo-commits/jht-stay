@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Input;
 using JHTStay.Data.Entities;
 using JHTStay.Data.Services;
@@ -150,5 +150,10 @@ public partial class MainWindow : Window
     private static void ShowError(string message, Exception ex)
     {
         MessageBox.Show($"{message}\n\n{ex.Message}", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+    }
+
+    private void Rooms_Click(object sender, RoutedEventArgs e)
+    {
+        new RoomsWindow { Owner = this }.Show();
     }
 }

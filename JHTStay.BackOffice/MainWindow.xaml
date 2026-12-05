@@ -37,6 +37,8 @@
                     Click="Edit_Click"/>
             <Button Content="Supprimer" Padding="12,4"
                     Click="Delete_Click"/>
+                    <Button Content="Gérer les chambres" Padding="12,4" Margin="30,0,0,0"
+                     Click="Rooms_Click"/>
         </StackPanel>
 
         <!-- Liste -->
