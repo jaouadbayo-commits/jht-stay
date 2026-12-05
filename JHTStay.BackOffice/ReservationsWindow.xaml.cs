@@ -1,4 +1,5 @@
-﻿using System.Windows;
+using System.IO;
+using System.Windows;
 using System.Windows.Input;
 using JHTStay.Data.Entities;
 using JHTStay.Data.Services;
@@ -194,5 +195,34 @@ public partial class ReservationsWindow : Window
     {
         MessageBox.Show($"{message}\n\n{ex.Message}", "Erreur",
             MessageBoxButton.OK, MessageBoxImage.Error);
+    }
+
+    private async void Voucher_Click(object sender, RoutedEventArgs e)
+    {
+        if (ReservationsGrid.SelectedItem is not Reservation selected)
+        {
+            MessageBox.Show("Sélectionnez une réservation.", "Information",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        try
+        {
+            using var context = App.CreateDbContext();
+            byte[] pdf = await new ReservationPdfService(context).GenerateVoucherAsync(selected.Id);
+
+            string path = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+                $"Bon_reservation_{selected.Id}.pdf");
+
+            await File.WriteAllBytesAsync(path, pdf);
+
+            System.Diagnostics.Process.Start(
+                new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            ShowError("Génération du PDF impossible.", ex);
+        }
     }
 }
