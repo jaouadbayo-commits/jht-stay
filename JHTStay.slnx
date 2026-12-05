@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="JHTStay.BackOffice/JHTStay.BackOffice.csproj" />
+  <Project Path="JHTStay.Data/JHTStay.Data.csproj" />
+  <Project Path="JHTStay.Web/JHTStay.Web.csproj" />
+</Solution>
