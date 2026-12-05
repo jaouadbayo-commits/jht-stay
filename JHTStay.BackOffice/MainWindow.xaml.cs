@@ -161,4 +161,9 @@ public partial class MainWindow : Window
     {
         new CustomersWindow { Owner = this }.Show();
     }
+
+    private void Reservations_Click(object sender, RoutedEventArgs e)
+    {
+        new ReservationsWindow { Owner = this }.Show();
+    }
 }

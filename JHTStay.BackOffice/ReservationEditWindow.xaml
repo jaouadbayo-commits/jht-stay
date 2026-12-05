@@ -1,0 +1,45 @@
+﻿<Window x:Class="JHTStay.BackOffice.ReservationEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Réservation" Width="460" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="16">
+        <TextBlock Text="Client *"/>
+        <ComboBox x:Name="CustomerCombo" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,2,0,10"/>
+
+        <TextBlock Text="Type de chambre *"/>
+        <ComboBox x:Name="RoomTypeCombo" DisplayMemberPath="Name" SelectedValuePath="Id"
+                  Margin="0,2,0,10" SelectionChanged="Criteria_Changed"/>
+
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Arrivée *"/>
+                <DatePicker x:Name="CheckInPicker" SelectedDateChanged="Criteria_Changed"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Départ *"/>
+                <DatePicker x:Name="CheckOutPicker" SelectedDateChanged="Criteria_Changed"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Chambre libre *"/>
+        <ComboBox x:Name="RoomCombo" DisplayMemberPath="Number" SelectedValuePath="Id" Margin="0,2,0,6"/>
+        <TextBlock x:Name="PriceText" FontWeight="Bold" Margin="0,0,0,10" TextWrapping="Wrap"/>
+
+        <TextBlock Text="Nombre de personnes *"/>
+        <TextBox x:Name="GuestsBox" Margin="0,2,0,10"/>
+
+        <TextBlock Text="Statut"/>
+        <ComboBox x:Name="StatusCombo" Margin="0,2,0,16"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Annuler" IsCancel="True" Width="90" Padding="6,4" Margin="0,0,8,0"/>
+            <Button Content="Enregistrer" IsDefault="True" Width="110" Padding="6,4" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
