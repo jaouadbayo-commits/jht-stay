@@ -1,4 +1,4 @@
-﻿<Window x:Class="JHTStay.BackOffice.CustomersWindow"
+<Window x:Class="JHTStay.BackOffice.CustomersWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="JHT Stay - Clients" Height="550" Width="900"
@@ -33,6 +33,7 @@
                     Click="Edit_Click"/>
             <Button Content="Supprimer" Padding="12,4"
                     Click="Delete_Click"/>
+            <Button Content="Exporter CSV" Padding="12,4" Margin="8,0,0,0" Click="ExportCsv_Click"/>
         </StackPanel>
 
         <DataGrid x:Name="CustomersGrid" AutoGenerateColumns="False" IsReadOnly="True"

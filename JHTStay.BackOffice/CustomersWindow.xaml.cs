@@ -1,4 +1,6 @@
-﻿using System.Windows;
+using System.IO;
+using JHTStay.Data.Services;
+using System.Windows;
 using System.Windows.Input;
 using JHTStay.Data.Entities;
 using JHTStay.Data.Services;
@@ -157,5 +159,31 @@ public partial class CustomersWindow : Window
     {
         MessageBox.Show($"{message}\n\n{ex.Message}", "Erreur",
             MessageBoxButton.OK, MessageBoxImage.Error);
+    }
+
+    private async void ExportCsv_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Filter = "Fichier CSV (*.csv)|*.csv",
+            FileName = $"clients_{DateTime.Now:yyyyMMdd}.csv"
+        };
+
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            using var context = App.CreateDbContext();
+            string csv = await new CsvExportService(context).ExportCustomersAsync();
+
+            // UTF-8 avec BOM : les accents s'affichent correctement dans Excel
+            await File.WriteAllTextAsync(dialog.FileName, csv, new System.Text.UTF8Encoding(true));
+
+            MessageBox.Show("Export terminé.", "Export CSV", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            ShowError("Export impossible.", ex);
+        }
     }
 }
