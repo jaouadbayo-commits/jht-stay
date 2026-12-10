@@ -1,0 +1,47 @@
+﻿@model IEnumerable<JHTStay.Data.Entities.Reservation>
+@{
+    ViewData["Title"] = "Mes réservations";
+}
+
+<h1>Mes réservations</h1>
+
+@if (!Model.Any())
+{
+    <p>Vous n'avez pas encore de réservation.</p>
+    <a asp-action="Search" class="btn btn-primary">Rechercher une chambre</a>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Chambre</th>
+                <th>Arrivée</th>
+                <th>Départ</th>
+                <th>Statut</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Id</td>
+                    <td>@r.Room.Number</td>
+                    <td>@r.CheckIn.ToString("dd/MM/yyyy")</td>
+                    <td>@r.CheckOut.ToString("dd/MM/yyyy")</td>
+                    <td>@r.Status</td>
+                    <td>@r.TotalPrice.ToString("N2") €</td>
+                    <td>
+                        @if (r.Status != JHTStay.Data.Entities.ReservationStatus.Cancelled)
+                        {
+                            <a asp-action="Voucher" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Bon (PDF)</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
