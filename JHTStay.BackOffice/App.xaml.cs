@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using JHTStay.Data;
 using JHTStay.Data.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -30,6 +30,17 @@ public partial class App : Application
             .Build();
 
         base.OnStartup(e);
+
+        DispatcherUnhandledException += (_, args) =>
+        {
+            JHTStay.Data.Services.LogService.Error("Exception non gérée (interface)", args.Exception);
+        };
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            JHTStay.Data.Services.LogService.Error("Exception non gérée (domaine)", args.ExceptionObject as Exception);
+        };
+
+        JHTStay.Data.Services.LogService.Info("Démarrage du back-office");
 
         // Évite la fermeture de l'application à la fermeture de la fenêtre de connexion
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
