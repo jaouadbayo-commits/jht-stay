@@ -1,0 +1,55 @@
+﻿@model IEnumerable<JHTStay.Data.Entities.Room>
+@{
+    ViewData["Title"] = "Chambres disponibles";
+    var checkIn = (DateTime)ViewBag.CheckIn;
+    var checkOut = (DateTime)ViewBag.CheckOut;
+    var roomType = (JHTStay.Data.Entities.RoomType)ViewBag.RoomType;
+}
+
+<h1>Chambres disponibles</h1>
+<p>
+    Du @checkIn.ToString("dd/MM/yyyy") au @checkOut.ToString("dd/MM/yyyy")
+    (@ViewBag.Nights nuit(s)) — @roomType.Name
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">
+        Aucune chambre de ce type n'est libre sur cette période.
+    </div>
+    <a asp-action="Search" class="btn btn-secondary">Modifier la recherche</a>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Chambre</th>
+                <th>Étage</th>
+                <th>Prix total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var room in Model)
+            {
+                <tr>
+                    <td>@room.Number</td>
+                    <td>@room.Floor</td>
+                    <td>@ViewBag.TotalPrice.ToString("N2") €</td>
+                    <td>
+                        @if (ViewBag.IsAuthenticated)
+                        {
+                            <span class="text-muted">Réservation bientôt disponible</span>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login">Connectez-vous pour réserver</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a asp-action="Search" class="btn btn-secondary">Nouvelle recherche</a>
+}
