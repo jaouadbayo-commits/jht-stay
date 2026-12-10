@@ -14,6 +14,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        if (App.CurrentEmployee?.Role == EmployeeRole.Admin) EmployeesButton.Visibility = Visibility.Visible;
         Loaded += async (_, _) => await LoadAsync();
     }
 
@@ -165,5 +166,10 @@ public partial class MainWindow : Window
     private void Reservations_Click(object sender, RoutedEventArgs e)
     {
         new ReservationsWindow { Owner = this }.Show();
+    }
+
+    private void Employees_Click(object sender, RoutedEventArgs e)
+    {
+        new EmployeesWindow { Owner = this }.Show();
     }
 }
