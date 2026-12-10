@@ -1,4 +1,4 @@
-﻿@model JHTStay.Data.Entities.Reservation
+@model JHTStay.Data.Entities.Reservation
 @{
     ViewData["Title"] = "Réservation confirmée";
 }
@@ -8,4 +8,4 @@
     Votre réservation n° @Model.Id pour la chambre @Model.Room.Number est enregistrée.
 </div>
 <p>Du @Model.CheckIn.ToString("dd/MM/yyyy") au @Model.CheckOut.ToString("dd/MM/yyyy"), total @Model.TotalPrice.ToString("N2") €.</p>
-<p class="text-muted">Le téléchargement du bon de réservation sera disponible prochainement dans « Mes réservations ».</p>
+<p><a asp-action="My" class="btn btn-outline-primary">Voir mes réservations et télécharger mon bon</a></p>
