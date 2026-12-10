@@ -1,3 +1,4 @@
+using JHTStay.Data.Services;
 using System.IO;
 using JHTStay.Data.Services;
 using Microsoft.EntityFrameworkCore;
@@ -66,7 +67,9 @@ public partial class ReservationsWindow : Window
         try
         {
             using var context = App.CreateDbContext();
+            bool isNew = reservation.Id == 0;
             await new ReservationService(context).SaveAsync(reservation);
+            if (isNew) await SendConfirmationAsync(reservation.Id);
             await LoadAsync();
         }
         catch (InvalidOperationException ex)
@@ -282,6 +285,37 @@ public partial class ReservationsWindow : Window
         catch (Exception ex)
         {
             ShowError("Export Excel impossible.", ex);
+        }
+    }
+
+    private static SmtpSettings ReadSmtpSettings()
+    {
+        var s = App.Configuration.GetSection("Smtp");
+        return new SmtpSettings
+        {
+            Host = s["Host"] ?? string.Empty,
+            Port = int.TryParse(s["Port"], out var port) ? port : 587,
+            EnableSsl = bool.TryParse(s["EnableSsl"], out var ssl) ? ssl : true,
+            UserName = s["UserName"] ?? string.Empty,
+            Password = s["Password"] ?? string.Empty,
+            FromAddress = s["FromAddress"] ?? string.Empty,
+            FromName = s["FromName"] ?? "JHT Stay"
+        };
+    }
+
+    // Envoi asynchrone : un échec n'annule pas la réservation déjà enregistrée
+    private static async Task SendConfirmationAsync(int reservationId)
+    {
+        try
+        {
+            using var context = App.CreateDbContext();
+            await new EmailService(ReadSmtpSettings()).SendReservationConfirmationAsync(context, reservationId);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                $"La réservation est enregistrée, mais l'email de confirmation n'a pas pu être envoyé.\n\n{ex.Message}",
+                "Email non envoyé", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }
