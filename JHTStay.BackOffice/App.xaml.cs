@@ -59,4 +59,7 @@ public partial class App : Application
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         main.Show();
     }
+
+    // Règle d'accès : seul l'Admin peut gérer les tarifs et les employés
+    public static bool IsAdmin => CurrentEmployee?.Role == EmployeeRole.Admin;
 }

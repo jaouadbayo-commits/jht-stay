@@ -89,6 +89,11 @@ public partial class MainWindow : Window
 
     private async void New_Click(object sender, RoutedEventArgs e)
     {
+        if (!App.IsAdmin)
+        {
+            MessageBox.Show("Seul un administrateur peut modifier les types de chambres et les tarifs.", "Accès refusé", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         var editor = new RoomTypeEditWindow(null) { Owner = this };
         if (editor.ShowDialog() == true)
         {
@@ -98,6 +103,11 @@ public partial class MainWindow : Window
 
     private async void Edit_Click(object sender, RoutedEventArgs e)
     {
+        if (!App.IsAdmin)
+        {
+            MessageBox.Show("Seul un administrateur peut modifier les types de chambres et les tarifs.", "Accès refusé", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         if (RoomTypesGrid.SelectedItem is not RoomType selected)
         {
             MessageBox.Show("Sélectionnez un type de chambre.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -118,6 +128,11 @@ public partial class MainWindow : Window
 
     private async void Delete_Click(object sender, RoutedEventArgs e)
     {
+        if (!App.IsAdmin)
+        {
+            MessageBox.Show("Seul un administrateur peut modifier les types de chambres et les tarifs.", "Accès refusé", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         if (RoomTypesGrid.SelectedItem is not RoomType selected)
         {
             MessageBox.Show("Sélectionnez un type de chambre.", "Information", MessageBoxButton.OK, MessageBoxImage.Information);
