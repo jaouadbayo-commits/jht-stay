@@ -1,0 +1,42 @@
+﻿<Window x:Class="JHTStay.BackOffice.PaymentsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="JHT Stay - Paiements" Width="520" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="16">
+        <TextBlock x:Name="SummaryText" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+        <TextBlock Text="Historique des paiements"/>
+        <DataGrid x:Name="PaymentsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserAddRows="False" Height="150" Margin="0,2,0,12">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Binding="{Binding PaidAt, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="130"/>
+                <DataGridTextColumn Header="Mode" Binding="{Binding Method}" Width="*"/>
+                <DataGridTextColumn Header="Montant" Binding="{Binding Amount, StringFormat={}{0:N2} €}" Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Text="Nouveau paiement" FontWeight="Bold" Margin="0,0,0,6"/>
+
+        <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Montant (€) *"/>
+                <TextBox x:Name="AmountBox"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Mode de paiement *"/>
+                <ComboBox x:Name="MethodCombo"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Fermer" IsCancel="True" Width="90" Padding="6,4" Margin="0,0,8,0"/>
+            <Button Content="Encaisser" IsDefault="True" Width="110" Padding="6,4" Click="Pay_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

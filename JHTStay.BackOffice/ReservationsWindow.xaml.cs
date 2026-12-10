@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
@@ -223,6 +224,31 @@ public partial class ReservationsWindow : Window
         catch (Exception ex)
         {
             ShowError("Génération du PDF impossible.", ex);
+        }
+    }
+
+    private async void Payments_Click(object sender, RoutedEventArgs e)
+    {
+        if (ReservationsGrid.SelectedItem is not Reservation selected)
+        {
+            MessageBox.Show("Sélectionnez une réservation.", "Information",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        try
+        {
+            using var context = App.CreateDbContext();
+            var full = await context.Reservations.AsNoTracking()
+                .Include(r => r.Customer)
+                .FirstAsync(r => r.Id == selected.Id);
+
+            new PaymentsWindow(full) { Owner = this }.ShowDialog();
+            await LoadAsync();
+        }
+        catch (Exception ex)
+        {
+            ShowError("Impossible d'ouvrir les paiements.", ex);
         }
     }
 }
