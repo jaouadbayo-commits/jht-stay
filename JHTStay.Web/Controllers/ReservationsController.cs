@@ -1,3 +1,4 @@
+using JHTStay.Data.Services;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using JHTStay.Data;
@@ -169,5 +170,34 @@ public class ReservationsController : Controller
         if (reservation is null) return NotFound();
 
         return View(reservation);
+    }
+
+    [Authorize]
+    [HttpGet]
+    public async Task<IActionResult> My()
+    {
+        int customerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+        var reservations = await _context.Reservations.AsNoTracking()
+            .Include(r => r.Room)
+            .Where(r => r.CustomerId == customerId)
+            .OrderByDescending(r => r.CheckIn)
+            .ToListAsync();
+
+        return View(reservations);
+    }
+
+    [Authorize]
+    [HttpGet]
+    public async Task<IActionResult> Voucher(int id)
+    {
+        int customerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+        // Vérifie que la réservation appartient bien au client connecté
+        bool owned = await _context.Reservations.AnyAsync(r => r.Id == id && r.CustomerId == customerId);
+        if (!owned) return NotFound();
+
+        byte[] pdf = await new ReservationPdfService(_context).GenerateVoucherAsync(id);
+        return File(pdf, "application/pdf", $"Bon_reservation_{id}.pdf");
     }
 }
