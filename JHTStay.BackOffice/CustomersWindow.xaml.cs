@@ -1,3 +1,4 @@
+using JHTStay.Data.Services;
 using System.IO;
 using JHTStay.Data.Services;
 using System.Windows;
@@ -184,6 +185,37 @@ public partial class CustomersWindow : Window
         catch (Exception ex)
         {
             ShowError("Export impossible.", ex);
+        }
+    }
+
+    private async void ImportCsv_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Filter = "Fichier CSV (*.csv)|*.csv"
+        };
+
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            string csv = await File.ReadAllTextAsync(dialog.FileName);
+
+            using var context = App.CreateDbContext();
+            var (added, skipped, errors) = await new CsvImportService(context).ImportCustomersAsync(csv);
+
+            string message = $"Clients ajoutés : {added}\nDéjà existants (ignorés) : {skipped}";
+            if (errors.Count > 0)
+            {
+                message += $"\n\nLignes en erreur ({errors.Count}) :\n" + string.Join("\n", errors.Take(10));
+            }
+
+            MessageBox.Show(message, "Import CSV", MessageBoxButton.OK, MessageBoxImage.Information);
+            await LoadAsync();
+        }
+        catch (Exception ex)
+        {
+            ShowError("Import impossible.", ex);
         }
     }
 }

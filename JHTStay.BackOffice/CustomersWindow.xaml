@@ -34,6 +34,7 @@
             <Button Content="Supprimer" Padding="12,4"
                     Click="Delete_Click"/>
             <Button Content="Exporter CSV" Padding="12,4" Margin="8,0,0,0" Click="ExportCsv_Click"/>
+            <Button Content="Importer CSV" Padding="12,4" Margin="8,0,0,0" Click="ImportCsv_Click"/>
         </StackPanel>
 
         <DataGrid x:Name="CustomersGrid" AutoGenerateColumns="False" IsReadOnly="True"
