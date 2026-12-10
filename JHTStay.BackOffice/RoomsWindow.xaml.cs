@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Input;
 using JHTStay.Data.Entities;
 using JHTStay.Data.Services;
@@ -137,6 +137,13 @@ public partial class RoomsWindow : Window
 
     private async void Delete_Click(object sender, RoutedEventArgs e)
     {
+
+        if (!App.IsAdmin)
+        {
+            MessageBox.Show("Seul un administrateur peut effectuer cette action.", "Accès refusé",
+                MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         if (RoomsGrid.SelectedItem is not Room selected)
         {
             MessageBox.Show("Sélectionnez une chambre.", "Information",

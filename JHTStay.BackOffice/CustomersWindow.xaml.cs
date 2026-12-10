@@ -126,6 +126,13 @@ public partial class CustomersWindow : Window
 
     private async void Delete_Click(object sender, RoutedEventArgs e)
     {
+
+        if (!App.IsAdmin)
+        {
+            MessageBox.Show("Seul un administrateur peut effectuer cette action.", "Accès refusé",
+                MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         if (CustomersGrid.SelectedItem is not Customer selected)
         {
             MessageBox.Show("Sélectionnez un client.", "Information",

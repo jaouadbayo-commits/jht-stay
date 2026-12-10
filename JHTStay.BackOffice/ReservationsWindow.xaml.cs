@@ -154,6 +154,13 @@ public partial class ReservationsWindow : Window
     // Annulation : le statut passe à Cancelled, la réservation reste dans l'historique
     private async void Cancel_Click(object sender, RoutedEventArgs e)
     {
+
+        if (!App.IsAdmin)
+        {
+            MessageBox.Show("Seul un administrateur peut effectuer cette action.", "Accès refusé",
+                MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
         if (ReservationsGrid.SelectedItem is not Reservation selected)
         {
             MessageBox.Show("Sélectionnez une réservation.", "Information",
