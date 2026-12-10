@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Configuration.EnvironmentVariables;
 using System.Windows;
 using JHTStay.Data;
 using JHTStay.Data.Entities;
@@ -27,6 +28,7 @@ public partial class App : Application
         Configuration = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false)
+            .AddEnvironmentVariables()
             .Build();
 
         base.OnStartup(e);
