@@ -1,3 +1,5 @@
+using System.IO;
+using JHTStay.Data.Services;
 using JHTStay.Data.Services;
 using System.IO;
 using JHTStay.Data.Services;
@@ -216,6 +218,30 @@ public partial class CustomersWindow : Window
         catch (Exception ex)
         {
             ShowError("Import impossible.", ex);
+        }
+    }
+
+    private async void ExportExcel_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Filter = "Classeur Excel (*.xlsx)|*.xlsx",
+            FileName = $"clients_{DateTime.Now:yyyyMMdd}.xlsx"
+        };
+
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            using var context = App.CreateDbContext();
+            byte[] content = await new ExcelExportService(context).ExportCustomersAsync();
+            await File.WriteAllBytesAsync(dialog.FileName, content);
+
+            MessageBox.Show("Export Excel terminé.", "Export", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            ShowError("Export Excel impossible.", ex);
         }
     }
 }
