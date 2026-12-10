@@ -1,3 +1,5 @@
+using System.IO;
+using JHTStay.Data.Services;
 using Microsoft.EntityFrameworkCore;
 using System.IO;
 using System.Windows;
@@ -249,6 +251,30 @@ public partial class ReservationsWindow : Window
         catch (Exception ex)
         {
             ShowError("Impossible d'ouvrir les paiements.", ex);
+        }
+    }
+
+    private async void ExportExcel_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Filter = "Classeur Excel (*.xlsx)|*.xlsx",
+            FileName = $"reservations_{DateTime.Now:yyyyMMdd}.xlsx"
+        };
+
+        if (dialog.ShowDialog() != true) return;
+
+        try
+        {
+            using var context = App.CreateDbContext();
+            byte[] content = await new ExcelExportService(context).ExportReservationsAsync();
+            await File.WriteAllBytesAsync(dialog.FileName, content);
+
+            MessageBox.Show("Export Excel terminé.", "Export", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            ShowError("Export Excel impossible.", ex);
         }
     }
 }

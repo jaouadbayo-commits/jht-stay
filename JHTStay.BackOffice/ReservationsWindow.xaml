@@ -34,6 +34,7 @@
             <Button Content="Annuler la réservation" Padding="12,4"
                     Click="Cancel_Click"/>
             <Button Content="Paiements" Padding="12,4" Margin="8,0,0,0" Click="Payments_Click"/>
+            <Button Content="Exporter Excel" Padding="12,4" Margin="8,0,0,0" Click="ExportExcel_Click"/>
             <Button Content="Bon de réservation (PDF)" Padding="12,4" Margin="8,0,0,0" Click="Voucher_Click"/>
         </StackPanel>
 
