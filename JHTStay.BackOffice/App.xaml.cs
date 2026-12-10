@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using JHTStay.Data;
+using JHTStay.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
@@ -8,6 +9,9 @@ namespace JHTStay.BackOffice;
 public partial class App : Application
 {
     public static IConfiguration Configuration { get; private set; } = null!;
+
+    // Employé connecté, utilisable par les écrans (ex. gestion des droits plus tard)
+    public static Employee? CurrentEmployee { get; private set; }
 
     public static JHTStayDbContext CreateDbContext()
     {
@@ -26,5 +30,22 @@ public partial class App : Application
             .Build();
 
         base.OnStartup(e);
+
+        // Évite la fermeture de l'application à la fermeture de la fenêtre de connexion
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
+        var login = new LoginWindow();
+        if (login.ShowDialog() != true || login.LoggedInEmployee is null)
+        {
+            Shutdown();
+            return;
+        }
+
+        CurrentEmployee = login.LoggedInEmployee;
+
+        var main = new MainWindow();
+        MainWindow = main;
+        ShutdownMode = ShutdownMode.OnMainWindowClose;
+        main.Show();
     }
 }
