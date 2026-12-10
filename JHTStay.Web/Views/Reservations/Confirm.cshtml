@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Confirmer la réservation";
+    var room = (JHTStay.Data.Entities.Room)ViewBag.Room;
+}
+
+<h1>Confirmer la réservation</h1>
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<ul>
+    <li>Chambre : @room.Number (@room.RoomType.Name)</li>
+    <li>Du @((DateTime)ViewBag.CheckIn).ToString("dd/MM/yyyy") au @((DateTime)ViewBag.CheckOut).ToString("dd/MM/yyyy") (@ViewBag.Nights nuit(s))</li>
+    <li>Personnes : @ViewBag.Guests</li>
+    <li><strong>Total : @((decimal)ViewBag.Total) €</strong></li>
+</ul>
+
+<form asp-action="Confirm" method="post">
+    <input type="hidden" name="roomId" value="@room.Id" />
+    <input type="hidden" name="checkIn" value="@((DateTime)ViewBag.CheckIn)" />
+    <input type="hidden" name="checkOut" value="@((DateTime)ViewBag.CheckOut)" />
+    <input type="hidden" name="guests" value="@ViewBag.Guests" />
+    <input type="hidden" name="confirmed" value="true" />
+    <button type="submit" class="btn btn-success">Confirmer la réservation</button>
+    <a asp-action="Search" class="btn btn-secondary ms-2">Annuler</a>
+</form>

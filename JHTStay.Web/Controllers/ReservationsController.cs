@@ -1,4 +1,6 @@
-﻿using JHTStay.Data;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using JHTStay.Data;
 using JHTStay.Data.Entities;
 using JHTStay.Data.Services;
 using JHTStay.Web.Models;
@@ -95,5 +97,77 @@ public class ReservationsController : Controller
             .ToListAsync();
 
         ViewBag.RoomTypes = new SelectList(types, nameof(RoomType.Id), nameof(RoomType.Name));
+    }
+
+    [Authorize]
+    [HttpGet]
+    public async Task<IActionResult> Confirm(int roomId, DateTime checkIn, DateTime checkOut, int guests = 1)
+    {
+        var room = await _context.Rooms.AsNoTracking()
+            .Include(r => r.RoomType)
+            .FirstOrDefaultAsync(r => r.Id == roomId);
+        if (room is null) return NotFound();
+
+        var service = new ReservationService(_context);
+        bool available = await service.IsRoomAvailableAsync(roomId, checkIn, checkOut);
+        if (!available)
+        {
+            TempData["Error"] = "Cette chambre vient d'être réservée. Merci de relancer la recherche.";
+            return RedirectToAction(nameof(Search));
+        }
+
+        int nights = (checkOut.Date - checkIn.Date).Days;
+        ViewBag.Room = room;
+        ViewBag.CheckIn = checkIn;
+        ViewBag.CheckOut = checkOut;
+        ViewBag.Guests = guests;
+        ViewBag.Nights = nights;
+        ViewBag.Total = nights * room.RoomType.PricePerNight;
+        return View();
+    }
+
+    [Authorize]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Confirm(int roomId, DateTime checkIn, DateTime checkOut, int guests, bool confirmed)
+    {
+        if (!confirmed) return RedirectToAction(nameof(Search));
+
+        int customerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+        var reservation = new Reservation
+        {
+            CustomerId = customerId,
+            RoomId = roomId,
+            CheckIn = checkIn.Date,
+            CheckOut = checkOut.Date,
+            Guests = guests,
+            Status = ReservationStatus.Confirmed,
+            CreatedAt = DateTime.UtcNow
+        };
+
+        try
+        {
+            await new ReservationService(_context).SaveAsync(reservation);
+        }
+        catch (InvalidOperationException ex)
+        {
+            TempData["Error"] = ex.Message;
+            return RedirectToAction(nameof(Search));
+        }
+
+        return RedirectToAction(nameof(Done), new { id = reservation.Id });
+    }
+
+    [Authorize]
+    [HttpGet]
+    public async Task<IActionResult> Done(int id)
+    {
+        var reservation = await _context.Reservations.AsNoTracking()
+            .Include(r => r.Room)
+            .FirstOrDefaultAsync(r => r.Id == id);
+        if (reservation is null) return NotFound();
+
+        return View(reservation);
     }
 }

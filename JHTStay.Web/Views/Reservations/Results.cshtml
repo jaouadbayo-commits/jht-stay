@@ -1,4 +1,4 @@
-﻿@model IEnumerable<JHTStay.Data.Entities.Room>
+@model IEnumerable<JHTStay.Data.Entities.Room>
 @{
     ViewData["Title"] = "Chambres disponibles";
     var checkIn = (DateTime)ViewBag.CheckIn;
@@ -40,7 +40,7 @@ else
                     <td>
                         @if (ViewBag.IsAuthenticated)
                         {
-                            <span class="text-muted">Réservation bientôt disponible</span>
+                            <a class="btn btn-sm btn-success" asp-action="Confirm" asp-route-roomId="@room.Id" asp-route-checkIn="@checkIn.ToString("yyyy-MM-dd")" asp-route-checkOut="@checkOut.ToString("yyyy-MM-dd")" asp-route-guests="@ViewBag.Guests">Réserver</a>
                         }
                         else
                         {
