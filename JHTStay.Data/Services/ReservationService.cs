@@ -1,4 +1,5 @@
-﻿using JHTStay.Data.Entities;
+﻿using System.Data;
+using JHTStay.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace JHTStay.Data.Services;
@@ -54,7 +55,6 @@ public class ReservationService
             checkOut > r.CheckIn);
     }
 
-    // Liste des chambres libres pour une période donnée
     public async Task<List<Room>> GetAvailableRoomsAsync(
         int roomTypeId, DateTime checkIn, DateTime checkOut)
     {
@@ -82,7 +82,8 @@ public class ReservationService
         return nights * room.RoomType.PricePerNight;
     }
 
-    // Création ou modification d'une réservation
+    // Création ou modification. La vérification et l'enregistrement sont dans une transaction
+    // Serializable : deux réservations simultanées sur la même chambre ne peuvent pas passer.
     public async Task SaveAsync(Reservation reservation)
     {
         if (reservation.CheckOut.Date <= reservation.CheckIn.Date)
@@ -95,6 +96,12 @@ public class ReservationService
             throw new InvalidOperationException("Le nombre de personnes doit être supérieur à 0.");
         }
 
+        decimal price = await CalculatePriceAsync(
+            reservation.RoomId, reservation.CheckIn, reservation.CheckOut);
+
+        await using var transaction = await _context.Database
+            .BeginTransactionAsync(IsolationLevel.Serializable);
+
         bool available = await IsRoomAvailableAsync(
             reservation.RoomId, reservation.CheckIn, reservation.CheckOut,
             reservation.Id == 0 ? null : reservation.Id);
@@ -104,8 +111,7 @@ public class ReservationService
             throw new InvalidOperationException("Cette chambre n'est pas disponible sur cette période.");
         }
 
-        reservation.TotalPrice = await CalculatePriceAsync(
-            reservation.RoomId, reservation.CheckIn, reservation.CheckOut);
+        reservation.TotalPrice = price;
 
         if (reservation.Id == 0)
         {
@@ -126,6 +132,7 @@ public class ReservationService
         }
 
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
     }
 
     public async Task CancelAsync(int reservationId)
