@@ -192,4 +192,9 @@ public partial class MainWindow : Window
     {
         new AlertsWindow { Owner = this }.Show();
     }
+
+    private void Dashboard_Click(object sender, RoutedEventArgs e)
+    {
+        new DashboardWindow { Owner = this }.Show();
+    }
 }
