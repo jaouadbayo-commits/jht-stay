@@ -187,4 +187,9 @@ public partial class MainWindow : Window
     {
         new EmployeesWindow { Owner = this }.Show();
     }
+
+    private void Alerts_Click(object sender, RoutedEventArgs e)
+    {
+        new AlertsWindow { Owner = this }.Show();
+    }
 }

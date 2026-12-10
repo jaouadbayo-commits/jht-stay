@@ -41,6 +41,7 @@
                      Click="Rooms_Click"/>
             <Button Content="Gérer les clients" Padding="12,4" Margin="8,0,0,0" Click="Customers_Click"/>
             <Button Content="Gérer les réservations" Padding="12,4" Margin="8,0,0,0" Click="Reservations_Click"/>
+            <Button Content="Alertes" Padding="12,4" Margin="8,0,0,0" Click="Alerts_Click"/>
             <Button x:Name="EmployeesButton" Content="Gérer les employés" Padding="12,4" Margin="8,0,0,0" Visibility="Collapsed" Click="Employees_Click"/>
                      
 
